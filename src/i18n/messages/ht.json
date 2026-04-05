@@ -1,0 +1,147 @@
+{
+  "common": {
+    "appName": "CivicPulse Haiti",
+    "tagline": "Suiv pwomès, mande kont",
+    "loading": "Ap chaje...",
+    "noResults": "Pa gen rezilta",
+    "viewAll": "Wè tout",
+    "share": "Pataje",
+    "search": "Chèche...",
+    "back": "Retounen",
+    "save": "Anrejistre",
+    "cancel": "Anile",
+    "delete": "Efase",
+    "edit": "Modifye",
+    "create": "Kreye",
+    "source": "Sous",
+    "evidence": "Prèv"
+  },
+  "nav": {
+    "home": "Akèy",
+    "candidates": "Kandida",
+    "pledges": "Pwomès",
+    "compare": "Konpare",
+    "parties": "Pati",
+    "about": "Enfòmasyon",
+    "admin": "Admin",
+    "login": "Konekte"
+  },
+  "home": {
+    "heroTitle": "Suiv Pwomès Kandida yo",
+    "heroSubtitle": "Yon platfòm pou mande kont pou eleksyon 2026 an Ayiti",
+    "daysUntilElection": "jou anvan eleksyon",
+    "totalPledges": "Total Pwomès",
+    "candidatesTracked": "Kandida Suiv",
+    "keptRate": "Kenbe",
+    "brokenRate": "Kase",
+    "inProgressRate": "An Pwosesis",
+    "featuredPledges": "Pwomès Enpòtan",
+    "recentUpdates": "Dènye Mizajou",
+    "categoryBreakdown": "Pa Kategori",
+    "explorePledges": "Eksplore tout pwomès",
+    "compareCandidates": "Konpare kandida"
+  },
+  "candidates": {
+    "title": "Kandida",
+    "searchPlaceholder": "Chèche yon kandida...",
+    "filterByParty": "Filtre pa pati",
+    "allParties": "Tout pati",
+    "pledgesCount": "{count} pwomès",
+    "noCandidates": "Pa gen kandida pou kounye a"
+  },
+  "candidate": {
+    "bio": "Byografi",
+    "pledges": "Pwomès",
+    "party": "Pati",
+    "position": "Pozisyon",
+    "pledgeStats": "Estatistik Pwomès",
+    "socialLinks": "Rezo Sosyal"
+  },
+  "pledges": {
+    "title": "Pwomès",
+    "searchPlaceholder": "Chèche yon pwomès...",
+    "filterByCategory": "Kategori",
+    "filterByStatus": "Estati",
+    "filterByCandidate": "Kandida",
+    "allCategories": "Tout kategori",
+    "allStatuses": "Tout estati",
+    "allCandidates": "Tout kandida",
+    "sortBy": "Klase pa",
+    "newest": "Pi resan",
+    "oldest": "Pi ansyen",
+    "recentlyUpdated": "Dènye mizajou",
+    "showingResults": "Montre {count} nan {total} pwomès",
+    "noPledges": "Pa gen pwomès ki koresponn"
+  },
+  "pledge": {
+    "madeOn": "Fè {date}",
+    "timeline": "Istwa Estati",
+    "currentStatus": "Estati Aktyèl",
+    "evidenceLink": "Wè prèv",
+    "relatedPledges": "Pwomès ki gen rapò"
+  },
+  "compare": {
+    "title": "Konpare Kandida",
+    "addCandidate": "Ajoute yon kandida",
+    "selectCandidate": "Chwazi yon kandida...",
+    "noSelection": "Chwazi omwen 2 kandida pou konpare",
+    "removeCandidate": "Retire"
+  },
+  "status": {
+    "NOT_YET_RATED": "Pa Evalye",
+    "IN_PROGRESS": "An Pwosesis",
+    "STALLED": "Bloke",
+    "PARTIALLY_KEPT": "Pasyèlman Kenbe",
+    "KEPT": "Kenbe",
+    "BROKEN": "Kase"
+  },
+  "categories": {
+    "economy": "Ekonomi",
+    "security": "Sekirite",
+    "health": "Sante",
+    "education": "Edikasyon",
+    "infrastructure": "Enfrastrikti",
+    "justice": "Jistis",
+    "governance": "Gouvènans",
+    "environment": "Anviwonman"
+  },
+  "about": {
+    "title": "Enfòmasyon",
+    "methodology": "Metodoloji",
+    "methodologyText": "CivicPulse Haiti suiv pwomès ki fèt pa kandida yo pandan kanpay eleksyon 2026 la. Chak pwomès gen sous orijinal li, epi chak chanjman estati gen prèv ki sipòte li.",
+    "whoWeAre": "Kiyès Nou Ye",
+    "whoWeAreText": "Nou se yon ekip sitwayen ki angaje nan transparans ak responsabilite nan politik Ayiti.",
+    "howItWorks": "Kijan Sa Fonksyone",
+    "step1": "Nou kolekte pwomès ki fèt pa kandida yo nan entèvyou, diskou, ak platfòm yo.",
+    "step2": "Nou klase chak pwomès pa kategori epi nou suiv evolisyon li.",
+    "step3": "Nou aktyalize estati a baze sou aksyon konkrè ak prèv verifye.",
+    "suggestCorrection": "Sigjere yon koreksyon"
+  },
+  "footer": {
+    "tagline": "Mande kont, bati konfyans.",
+    "madeWith": "Fèt ak",
+    "forHaiti": "pou Ayiti"
+  },
+  "admin": {
+    "dashboard": "Tablo Bò",
+    "manageCandidates": "Jere Kandida",
+    "managePledges": "Jere Pwomès",
+    "manageParties": "Jere Pati",
+    "manageElections": "Jere Eleksyon",
+    "manageUsers": "Jere Itilizatè",
+    "addCandidate": "Ajoute Kandida",
+    "addPledge": "Ajoute Pwomès",
+    "addParty": "Ajoute Pati",
+    "updateStatus": "Aktyalize Estati",
+    "recentActivity": "Aktivite Resan"
+  },
+  "auth": {
+    "loginTitle": "Konekte",
+    "loginWith": "Konekte ak {provider}",
+    "logout": "Dekonekte"
+  },
+  "error": {
+    "notFound": "Paj sa a pa egziste",
+    "goHome": "Retounen lakay"
+  }
+}

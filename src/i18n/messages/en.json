@@ -1,0 +1,147 @@
+{
+  "common": {
+    "appName": "CivicPulse Haiti",
+    "tagline": "Track promises, demand accountability",
+    "loading": "Loading...",
+    "noResults": "No results",
+    "viewAll": "View all",
+    "share": "Share",
+    "search": "Search...",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "source": "Source",
+    "evidence": "Evidence"
+  },
+  "nav": {
+    "home": "Home",
+    "candidates": "Candidates",
+    "pledges": "Pledges",
+    "compare": "Compare",
+    "parties": "Parties",
+    "about": "About",
+    "admin": "Admin",
+    "login": "Login"
+  },
+  "home": {
+    "heroTitle": "Track Candidate Promises",
+    "heroSubtitle": "An accountability platform for Haiti's 2026 elections",
+    "daysUntilElection": "days until election",
+    "totalPledges": "Total Pledges",
+    "candidatesTracked": "Candidates Tracked",
+    "keptRate": "Kept",
+    "brokenRate": "Broken",
+    "inProgressRate": "In Progress",
+    "featuredPledges": "Featured Pledges",
+    "recentUpdates": "Recent Updates",
+    "categoryBreakdown": "By Category",
+    "explorePledges": "Explore all pledges",
+    "compareCandidates": "Compare candidates"
+  },
+  "candidates": {
+    "title": "Candidates",
+    "searchPlaceholder": "Search for a candidate...",
+    "filterByParty": "Filter by party",
+    "allParties": "All parties",
+    "pledgesCount": "{count} pledges",
+    "noCandidates": "No candidates yet"
+  },
+  "candidate": {
+    "bio": "Biography",
+    "pledges": "Pledges",
+    "party": "Party",
+    "position": "Position",
+    "pledgeStats": "Pledge Statistics",
+    "socialLinks": "Social Links"
+  },
+  "pledges": {
+    "title": "Pledges",
+    "searchPlaceholder": "Search for a pledge...",
+    "filterByCategory": "Category",
+    "filterByStatus": "Status",
+    "filterByCandidate": "Candidate",
+    "allCategories": "All categories",
+    "allStatuses": "All statuses",
+    "allCandidates": "All candidates",
+    "sortBy": "Sort by",
+    "newest": "Newest",
+    "oldest": "Oldest",
+    "recentlyUpdated": "Recently updated",
+    "showingResults": "Showing {count} of {total} pledges",
+    "noPledges": "No matching pledges"
+  },
+  "pledge": {
+    "madeOn": "Made on {date}",
+    "timeline": "Status History",
+    "currentStatus": "Current Status",
+    "evidenceLink": "View evidence",
+    "relatedPledges": "Related Pledges"
+  },
+  "compare": {
+    "title": "Compare Candidates",
+    "addCandidate": "Add a candidate",
+    "selectCandidate": "Select a candidate...",
+    "noSelection": "Select at least 2 candidates to compare",
+    "removeCandidate": "Remove"
+  },
+  "status": {
+    "NOT_YET_RATED": "Not Yet Rated",
+    "IN_PROGRESS": "In Progress",
+    "STALLED": "Stalled",
+    "PARTIALLY_KEPT": "Partially Kept",
+    "KEPT": "Kept",
+    "BROKEN": "Broken"
+  },
+  "categories": {
+    "economy": "Economy",
+    "security": "Security",
+    "health": "Health",
+    "education": "Education",
+    "infrastructure": "Infrastructure",
+    "justice": "Justice",
+    "governance": "Governance",
+    "environment": "Environment"
+  },
+  "about": {
+    "title": "About",
+    "methodology": "Methodology",
+    "methodologyText": "CivicPulse Haiti tracks promises made by candidates during the 2026 election campaign. Every pledge is sourced and every status change is backed by evidence.",
+    "whoWeAre": "Who We Are",
+    "whoWeAreText": "We are a team of citizens committed to transparency and accountability in Haitian politics.",
+    "howItWorks": "How It Works",
+    "step1": "We collect promises made by candidates in interviews, speeches, and platforms.",
+    "step2": "We categorize each pledge and track its evolution over time.",
+    "step3": "We update the status based on concrete actions and verified evidence.",
+    "suggestCorrection": "Suggest a correction"
+  },
+  "footer": {
+    "tagline": "Demand accountability, build trust.",
+    "madeWith": "Made with",
+    "forHaiti": "for Haiti"
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "manageCandidates": "Manage Candidates",
+    "managePledges": "Manage Pledges",
+    "manageParties": "Manage Parties",
+    "manageElections": "Manage Elections",
+    "manageUsers": "Manage Users",
+    "addCandidate": "Add Candidate",
+    "addPledge": "Add Pledge",
+    "addParty": "Add Party",
+    "updateStatus": "Update Status",
+    "recentActivity": "Recent Activity"
+  },
+  "auth": {
+    "loginTitle": "Login",
+    "loginWith": "Login with {provider}",
+    "logout": "Logout"
+  },
+  "error": {
+    "notFound": "This page does not exist",
+    "goHome": "Go home"
+  }
+}

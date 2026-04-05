@@ -1,0 +1,147 @@
+{
+  "common": {
+    "appName": "CivicPulse Haiti",
+    "tagline": "Suivre les promesses, exiger des comptes",
+    "loading": "Chargement...",
+    "noResults": "Aucun r\u00e9sultat",
+    "viewAll": "Voir tout",
+    "share": "Partager",
+    "search": "Rechercher...",
+    "back": "Retour",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "create": "Cr\u00e9er",
+    "source": "Source",
+    "evidence": "Preuve"
+  },
+  "nav": {
+    "home": "Accueil",
+    "candidates": "Candidats",
+    "pledges": "Promesses",
+    "compare": "Comparer",
+    "parties": "Partis",
+    "about": "À propos",
+    "admin": "Admin",
+    "login": "Connexion"
+  },
+  "home": {
+    "heroTitle": "Suivez les Promesses des Candidats",
+    "heroSubtitle": "Une plateforme de responsabilit\u00e9 pour les \u00e9lections de 2026 en Ha\u00efti",
+    "daysUntilElection": "jours avant l'\u00e9lection",
+    "totalPledges": "Total Promesses",
+    "candidatesTracked": "Candidats Suivis",
+    "keptRate": "Tenues",
+    "brokenRate": "Bris\u00e9es",
+    "inProgressRate": "En Cours",
+    "featuredPledges": "Promesses en Vedette",
+    "recentUpdates": "Mises \u00e0 Jour R\u00e9centes",
+    "categoryBreakdown": "Par Cat\u00e9gorie",
+    "explorePledges": "Explorer toutes les promesses",
+    "compareCandidates": "Comparer les candidats"
+  },
+  "candidates": {
+    "title": "Candidats",
+    "searchPlaceholder": "Rechercher un candidat...",
+    "filterByParty": "Filtrer par parti",
+    "allParties": "Tous les partis",
+    "pledgesCount": "{count} promesses",
+    "noCandidates": "Aucun candidat pour le moment"
+  },
+  "candidate": {
+    "bio": "Biographie",
+    "pledges": "Promesses",
+    "party": "Parti",
+    "position": "Position",
+    "pledgeStats": "Statistiques des Promesses",
+    "socialLinks": "R\u00e9seaux Sociaux"
+  },
+  "pledges": {
+    "title": "Promesses",
+    "searchPlaceholder": "Rechercher une promesse...",
+    "filterByCategory": "Cat\u00e9gorie",
+    "filterByStatus": "Statut",
+    "filterByCandidate": "Candidat",
+    "allCategories": "Toutes les cat\u00e9gories",
+    "allStatuses": "Tous les statuts",
+    "allCandidates": "Tous les candidats",
+    "sortBy": "Trier par",
+    "newest": "Plus r\u00e9cent",
+    "oldest": "Plus ancien",
+    "recentlyUpdated": "R\u00e9cemment mis \u00e0 jour",
+    "showingResults": "Affichage de {count} sur {total} promesses",
+    "noPledges": "Aucune promesse correspondante"
+  },
+  "pledge": {
+    "madeOn": "Faite le {date}",
+    "timeline": "Historique du Statut",
+    "currentStatus": "Statut Actuel",
+    "evidenceLink": "Voir la preuve",
+    "relatedPledges": "Promesses li\u00e9es"
+  },
+  "compare": {
+    "title": "Comparer les Candidats",
+    "addCandidate": "Ajouter un candidat",
+    "selectCandidate": "S\u00e9lectionner un candidat...",
+    "noSelection": "S\u00e9lectionnez au moins 2 candidats pour comparer",
+    "removeCandidate": "Retirer"
+  },
+  "status": {
+    "NOT_YET_RATED": "Non \u00c9valu\u00e9",
+    "IN_PROGRESS": "En Cours",
+    "STALLED": "Bloqu\u00e9",
+    "PARTIALLY_KEPT": "Partiellement Tenue",
+    "KEPT": "Tenue",
+    "BROKEN": "Bris\u00e9e"
+  },
+  "categories": {
+    "economy": "\u00c9conomie",
+    "security": "S\u00e9curit\u00e9",
+    "health": "Sant\u00e9",
+    "education": "\u00c9ducation",
+    "infrastructure": "Infrastructure",
+    "justice": "Justice",
+    "governance": "Gouvernance",
+    "environment": "Environnement"
+  },
+  "about": {
+    "title": "\u00c0 Propos",
+    "methodology": "M\u00e9thodologie",
+    "methodologyText": "CivicPulse Haiti suit les promesses faites par les candidats pendant la campagne \u00e9lectorale de 2026. Chaque promesse est source\u00e9e et chaque changement de statut est appuy\u00e9 par des preuves.",
+    "whoWeAre": "Qui Sommes-Nous",
+    "whoWeAreText": "Nous sommes une \u00e9quipe de citoyens engag\u00e9s pour la transparence et la responsabilit\u00e9 en politique ha\u00eftienne.",
+    "howItWorks": "Comment \u00c7a Fonctionne",
+    "step1": "Nous collectons les promesses faites par les candidats dans des interviews, discours et plateformes.",
+    "step2": "Nous classons chaque promesse par cat\u00e9gorie et suivons son \u00e9volution.",
+    "step3": "Nous mettons \u00e0 jour le statut sur la base d'actions concr\u00e8tes et de preuves v\u00e9rifi\u00e9es.",
+    "suggestCorrection": "Sugg\u00e9rer une correction"
+  },
+  "footer": {
+    "tagline": "Exiger des comptes, b\u00e2tir la confiance.",
+    "madeWith": "Fait avec",
+    "forHaiti": "pour Ha\u00efti"
+  },
+  "admin": {
+    "dashboard": "Tableau de Bord",
+    "manageCandidates": "G\u00e9rer les Candidats",
+    "managePledges": "G\u00e9rer les Promesses",
+    "manageParties": "G\u00e9rer les Partis",
+    "manageElections": "G\u00e9rer les \u00c9lections",
+    "manageUsers": "G\u00e9rer les Utilisateurs",
+    "addCandidate": "Ajouter un Candidat",
+    "addPledge": "Ajouter une Promesse",
+    "addParty": "Ajouter un Parti",
+    "updateStatus": "Mettre \u00e0 Jour le Statut",
+    "recentActivity": "Activit\u00e9 R\u00e9cente"
+  },
+  "auth": {
+    "loginTitle": "Connexion",
+    "loginWith": "Se connecter avec {provider}",
+    "logout": "D\u00e9connexion"
+  },
+  "error": {
+    "notFound": "Cette page n'existe pas",
+    "goHome": "Retour \u00e0 l'accueil"
+  }
+}

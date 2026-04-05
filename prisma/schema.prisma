@@ -1,0 +1,258 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── AUTH (Auth.js) ───────────────────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  emailVerified DateTime?
+  name          String?
+  image         String?
+  role          UserRole  @default(VIEWER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  statusUpdates StatusUpdate[]
+
+  @@map("users")
+}
+
+enum UserRole {
+  VIEWER
+  EDITOR
+  ADMIN
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// ─── ELECTIONS ─────────────────────────────────────────────
+
+model Election {
+  id           String       @id @default(cuid())
+  slug         String       @unique
+  nameHt       String
+  nameFr       String
+  nameEn       String
+  type         ElectionType
+  firstRound   DateTime
+  secondRound  DateTime?
+  inauguration DateTime?
+  isCurrent    Boolean      @default(false)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  candidates CandidateElection[]
+
+  @@map("elections")
+}
+
+enum ElectionType {
+  PRESIDENTIAL
+  SENATE
+  DEPUTY
+  MUNICIPAL
+}
+
+// ─── PARTIES ──────────────────────────────────────────────
+
+model Party {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  nameHt        String
+  nameFr        String
+  nameEn        String
+  abbreviation  String?
+  descriptionHt String?  @db.Text
+  descriptionFr String?  @db.Text
+  descriptionEn String?  @db.Text
+  logoUrl       String?
+  color         String?
+  website       String?
+  founded       Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  candidates Candidate[]
+
+  @@map("parties")
+}
+
+// ─── CANDIDATES ───────────────────────────────────────────
+
+model Candidate {
+  id         String    @id @default(cuid())
+  slug       String    @unique
+  firstName  String
+  lastName   String
+  photoUrl   String?
+  bioHt      String?   @db.Text
+  bioFr      String?   @db.Text
+  bioEn      String?   @db.Text
+  partyId    String?
+  birthDate  DateTime?
+  birthPlace String?
+  twitter    String?
+  facebook   String?
+  instagram  String?
+  website    String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  party     Party?              @relation(fields: [partyId], references: [id])
+  elections CandidateElection[]
+  pledges   Pledge[]
+
+  @@index([partyId])
+  @@index([slug])
+  @@map("candidates")
+}
+
+model CandidateElection {
+  id          String         @id @default(cuid())
+  candidateId String
+  electionId  String
+  position    String
+  result      ElectionResult @default(PENDING)
+
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  election  Election  @relation(fields: [electionId], references: [id], onDelete: Cascade)
+
+  @@unique([candidateId, electionId])
+  @@map("candidate_elections")
+}
+
+enum ElectionResult {
+  PENDING
+  WON_FIRST_ROUND
+  ADVANCED_TO_SECOND
+  WON
+  LOST
+  DISQUALIFIED
+  WITHDREW
+}
+
+// ─── CATEGORIES ───────────────────────────────────────────
+
+model Category {
+  id        String @id @default(cuid())
+  slug      String @unique
+  nameHt    String
+  nameFr    String
+  nameEn    String
+  icon      String
+  sortOrder Int    @default(0)
+
+  pledges Pledge[]
+
+  @@map("categories")
+}
+
+// ─── PLEDGES ──────────────────────────────────────────────
+
+model Pledge {
+  id            String       @id @default(cuid())
+  slug          String       @unique
+  candidateId   String
+  categoryId    String
+  titleHt       String
+  titleFr       String
+  titleEn       String
+  descriptionHt String?      @db.Text
+  descriptionFr String?      @db.Text
+  descriptionEn String?      @db.Text
+  dateMade      DateTime
+  sourceUrl     String
+  sourceLabel   String?
+  status        PledgeStatus @default(NOT_YET_RATED)
+  isFeatured    Boolean      @default(false)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  candidate     Candidate      @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  category      Category       @relation(fields: [categoryId], references: [id])
+  statusUpdates StatusUpdate[]
+
+  @@index([candidateId])
+  @@index([categoryId])
+  @@index([status])
+  @@index([isFeatured])
+  @@map("pledges")
+}
+
+enum PledgeStatus {
+  NOT_YET_RATED
+  IN_PROGRESS
+  STALLED
+  PARTIALLY_KEPT
+  KEPT
+  BROKEN
+}
+
+// ─── STATUS UPDATES (audit trail) ─────────────────────────
+
+model StatusUpdate {
+  id            String       @id @default(cuid())
+  pledgeId      String
+  oldStatus     PledgeStatus
+  newStatus     PledgeStatus
+  notesHt       String?      @db.Text
+  notesFr       String?      @db.Text
+  notesEn       String?      @db.Text
+  evidenceUrl   String?
+  evidenceLabel String?
+  updatedById   String
+  createdAt     DateTime     @default(now())
+
+  pledge    Pledge @relation(fields: [pledgeId], references: [id], onDelete: Cascade)
+  updatedBy User   @relation(fields: [updatedById], references: [id])
+
+  @@index([pledgeId])
+  @@index([createdAt])
+  @@map("status_updates")
+}
