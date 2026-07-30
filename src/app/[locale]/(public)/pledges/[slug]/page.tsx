@@ -6,6 +6,7 @@ import { PledgeTimeline } from "@/components/pledges/PledgeTimeline";
 import { t as getField } from "@/lib/locale-helpers";
 import { formatDate } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
+import { ShareButtons } from "@/components/shared/ShareButtons";
 import {
   ArrowLeft,
   Calendar,
@@ -22,9 +23,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const pledge = await getPledgeBySlug(slug);
   if (!pledge) return { title: "Not Found" };
+  const candidateName = `${pledge.candidate.firstName} ${pledge.candidate.lastName}`;
   return {
     title: pledge.titleEn,
-    description: pledge.descriptionEn || undefined,
+    description: pledge.descriptionEn || `Pledge by ${candidateName}`,
+    openGraph: {
+      title: pledge.titleEn,
+      description: pledge.descriptionEn || `Pledge by ${candidateName}`,
+      type: "article",
+    },
+    twitter: {
+      card: "summary",
+      title: pledge.titleEn,
+      description: pledge.descriptionEn || `Pledge by ${candidateName}`,
+    },
   };
 }
 
@@ -92,6 +104,13 @@ export default async function PledgeDetailPage({
               {pledge.sourceLabel || tCommon("source")}
             </a>
           )}
+        </div>
+
+        <div className="mt-4">
+          <ShareButtons
+            title={title}
+            url={`${process.env.NEXT_PUBLIC_APP_URL || ""}/${locale}/pledges/${slug}`}
+          />
         </div>
       </div>
 

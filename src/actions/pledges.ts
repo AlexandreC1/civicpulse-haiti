@@ -24,7 +24,7 @@ const pledgeSchema = z.object({
 
 export async function createPledge(formData: FormData) {
   const session = await auth();
-  if (!session?.user || !["ADMIN", "EDITOR"].includes((session.user as { role?: string }).role ?? "")) {
+  if (!session?.user || !["ADMIN", "EDITOR"].includes(session.user.role)) {
     return { error: "Unauthorized" };
   }
 
@@ -60,7 +60,7 @@ export async function createPledge(formData: FormData) {
 
 export async function updatePledge(id: string, formData: FormData) {
   const session = await auth();
-  if (!session?.user || !["ADMIN", "EDITOR"].includes((session.user as { role?: string }).role ?? "")) {
+  if (!session?.user || !["ADMIN", "EDITOR"].includes(session.user.role)) {
     return { error: "Unauthorized" };
   }
 
@@ -95,7 +95,7 @@ export async function updatePledge(id: string, formData: FormData) {
 
 export async function deletePledge(id: string) {
   const session = await auth();
-  if (!session?.user || (session.user as { role?: string }).role !== "ADMIN") {
+  if (!session?.user || session.user.role !== "ADMIN") {
     return { error: "Unauthorized" };
   }
 
@@ -116,7 +116,7 @@ const statusUpdateSchema = z.object({
 
 export async function updatePledgeStatus(pledgeId: string, formData: FormData) {
   const session = await auth();
-  if (!session?.user || !["ADMIN", "EDITOR"].includes((session.user as { role?: string }).role ?? "")) {
+  if (!session?.user || !["ADMIN", "EDITOR"].includes(session.user.role)) {
     return { error: "Unauthorized" };
   }
 

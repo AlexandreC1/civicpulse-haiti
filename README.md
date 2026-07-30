@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# CivicPulse Haiti
 
-## Getting Started
+A multilingual civic accountability platform for tracking Haitian election candidates, parties, campaign pledges, and progress over time. The public experience supports Kreyol Ayisyen, French, and English; editors get an authenticated administration workspace and every pledge status change keeps an evidence-backed audit trail.
 
-First, run the development server:
+## Product capabilities
+
+- Public election dashboard, candidate and party profiles, pledge explorer, comparison view, charts, search filters, sharing, and CSV/JSON export
+- Full admin CRUD for candidates, parties, elections, pledges, user roles, and pledge-status evidence
+- Haitian Creole, French, and English localization with localized database content and metadata
+- PostgreSQL + Prisma 7, Auth.js Google OAuth, REST API, responsive PWA shell, loading and error states
+- Production security headers, service worker, manifest, generated icons, and Vercel configuration
+
+## Local setup
 
 ```bash
+npm install
+docker compose up -d
+npx prisma migrate deploy
+npx prisma db seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. The default locale is Haitian Creole.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env` and set:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `DATABASE_URL` - PostgreSQL connection string
+- `AUTH_SECRET` - generate with `npx auth secret`
+- `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` - Google OAuth credentials
+- `NEXT_PUBLIC_APP_URL` - canonical application URL
 
-## Learn More
+The seed creates realistic demo categories, parties, candidates, elections, pledges, and an admin user. Promote the Google account you use for administration to `ADMIN` in the `users` table after its first sign-in.
 
-To learn more about Next.js, take a look at the following resources:
+## Verification
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+npm run build
+npm audit --omit=dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+See [DEPLOY.md](./DEPLOY.md). Apply migrations with `npx prisma migrate deploy`, seed once with `npx prisma db seed`, and then deploy. Installing the Vercel CLI with `npm i -g vercel` unlocks `vercel env pull`, deployment, and log inspection.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `GET /api/v1/stats`
+- `GET /api/v1/candidates`
+- `GET /api/v1/pledges`
+- `GET /api/v1/export?format=csv|json`
+
+## License
+
+No license has been specified.

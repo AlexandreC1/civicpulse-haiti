@@ -20,7 +20,7 @@ const electionSchema = z.object({
 
 export async function createElection(formData: FormData) {
   const session = await auth();
-  if (!session?.user || (session.user as { role?: string }).role !== "ADMIN") {
+  if (!session?.user || session.user.role !== "ADMIN") {
     return { error: "Unauthorized" };
   }
 
@@ -55,7 +55,7 @@ export async function createElection(formData: FormData) {
 
 export async function updateElection(id: string, formData: FormData) {
   const session = await auth();
-  if (!session?.user || (session.user as { role?: string }).role !== "ADMIN") {
+  if (!session?.user || session.user.role !== "ADMIN") {
     return { error: "Unauthorized" };
   }
 

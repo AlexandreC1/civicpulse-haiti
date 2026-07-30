@@ -6,7 +6,13 @@ import { Search } from "lucide-react";
 
 export async function generateMetadata() {
   const t = await getTranslations("candidates");
-  return { title: t("title") };
+  return {
+    title: t("title"),
+    openGraph: {
+      title: `${t("title")} | CivicPulse Haiti`,
+      description: "Browse candidates running in Haiti's 2026 elections and track their promises.",
+    },
+  };
 }
 
 export default async function CandidatesPage({

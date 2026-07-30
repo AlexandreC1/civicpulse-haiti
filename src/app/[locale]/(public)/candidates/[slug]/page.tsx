@@ -10,9 +10,8 @@ import type { PledgeStatus } from "@prisma/client";
 import {
   User,
   Globe,
-  Twitter,
-  Facebook,
-  Instagram,
+  MessageCircle,
+  Camera,
   ArrowLeft,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -25,9 +24,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const candidate = await getCandidateBySlug(slug);
   if (!candidate) return { title: "Not Found" };
+  const fullName = `${candidate.firstName} ${candidate.lastName}`;
   return {
-    title: `${candidate.firstName} ${candidate.lastName}`,
-    description: candidate.bioEn || undefined,
+    title: fullName,
+    description: candidate.bioEn || `Track pledges by ${fullName}`,
+    openGraph: {
+      title: `${fullName} | CivicPulse Haiti`,
+      description: candidate.bioEn || `Track pledges by ${fullName}`,
+      ...(candidate.photoUrl && { images: [candidate.photoUrl] }),
+    },
+    twitter: {
+      card: candidate.photoUrl ? "summary_large_image" : "summary",
+      title: `${fullName} | CivicPulse Haiti`,
+      description: candidate.bioEn || `Track pledges by ${fullName}`,
+    },
   };
 }
 
@@ -61,9 +71,9 @@ export default async function CandidateDetailPage({
   const total = candidate.pledges.length;
 
   const socialLinks = [
-    { url: candidate.twitter, icon: Twitter, label: "Twitter" },
-    { url: candidate.facebook, icon: Facebook, label: "Facebook" },
-    { url: candidate.instagram, icon: Instagram, label: "Instagram" },
+    { url: candidate.twitter, icon: MessageCircle, label: "X / Twitter" },
+    { url: candidate.facebook, icon: MessageCircle, label: "Facebook" },
+    { url: candidate.instagram, icon: Camera, label: "Instagram" },
     { url: candidate.website, icon: Globe, label: "Website" },
   ].filter((l) => l.url);
 

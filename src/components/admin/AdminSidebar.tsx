@@ -34,7 +34,7 @@ export function AdminSidebar() {
       </div>
       <nav className="p-3 space-y-1">
         {links.map((l) => {
-          const active = l.exact
+          const active = 'exact' in l && l.exact
             ? pathname === l.href
             : pathname.startsWith(l.href);
           return (

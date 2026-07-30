@@ -112,7 +112,7 @@ function LandingFallback() {
           {Math.max(
             0,
             Math.ceil(
-              (new Date("2026-08-30").getTime() - Date.now()) /
+              (new Date("2026-08-30").getTime() - new Date().getTime()) /
                 (1000 * 60 * 60 * 24)
             )
           )}
