@@ -6,11 +6,18 @@ import { PledgeCard } from "@/components/pledges/PledgeCard";
 import { PledgeStatusBadge } from "@/components/pledges/PledgeStatusBadge";
 import type { PledgeStatus } from "@prisma/client";
 import { Link } from "@/i18n/navigation";
+import { ExportButton } from "@/components/pledges/ExportButton";
 import { Search, ChevronLeft, ChevronRight } from "lucide-react";
 
 export async function generateMetadata() {
   const t = await getTranslations("pledges");
-  return { title: t("title") };
+  return {
+    title: t("title"),
+    openGraph: {
+      title: `${t("title")} | CivicPulse Haiti`,
+      description: "Track every promise made by candidates in Haiti's 2026 elections.",
+    },
+  };
 }
 
 const ALL_STATUSES: PledgeStatus[] = [
@@ -61,7 +68,10 @@ export default async function PledgesPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <h1 className="mb-6 text-2xl font-bold sm:text-3xl">{t("title")}</h1>
+      <div className="mb-6 flex items-center justify-between">
+        <h1 className="text-2xl font-bold sm:text-3xl">{t("title")}</h1>
+        <ExportButton />
+      </div>
 
       {/* Filters */}
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

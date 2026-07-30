@@ -22,7 +22,7 @@ const partySchema = z.object({
 
 export async function createParty(formData: FormData) {
   const session = await auth();
-  if (!session?.user || !["ADMIN", "EDITOR"].includes((session.user as { role?: string }).role ?? "")) {
+  if (!session?.user || !["ADMIN", "EDITOR"].includes(session.user.role)) {
     return { error: "Unauthorized" };
   }
 
@@ -57,7 +57,7 @@ export async function createParty(formData: FormData) {
 
 export async function updateParty(id: string, formData: FormData) {
   const session = await auth();
-  if (!session?.user || !["ADMIN", "EDITOR"].includes((session.user as { role?: string }).role ?? "")) {
+  if (!session?.user || !["ADMIN", "EDITOR"].includes(session.user.role)) {
     return { error: "Unauthorized" };
   }
 
@@ -91,7 +91,7 @@ export async function updateParty(id: string, formData: FormData) {
 
 export async function deleteParty(id: string) {
   const session = await auth();
-  if (!session?.user || (session.user as { role?: string }).role !== "ADMIN") {
+  if (!session?.user || session.user.role !== "ADMIN") {
     return { error: "Unauthorized" };
   }
 

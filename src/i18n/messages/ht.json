@@ -105,6 +105,12 @@
     "governance": "Gouvènans",
     "environment": "Anviwonman"
   },
+  "parties": {
+    "title": "Pati Politik",
+    "noParties": "Pa gen pati anrejistre pou kounye a",
+    "candidatesCount": "{count} kandida",
+    "founded": "Fonde {year}"
+  },
   "about": {
     "title": "Enfòmasyon",
     "methodology": "Metodoloji",

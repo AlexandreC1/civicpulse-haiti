@@ -24,7 +24,7 @@ const candidateSchema = z.object({
 
 export async function createCandidate(formData: FormData) {
   const session = await auth();
-  if (!session?.user || !["ADMIN", "EDITOR"].includes((session.user as { role?: string }).role ?? "")) {
+  if (!session?.user || !["ADMIN", "EDITOR"].includes(session.user.role)) {
     return { error: "Unauthorized" };
   }
 
@@ -61,7 +61,7 @@ export async function createCandidate(formData: FormData) {
 
 export async function updateCandidate(id: string, formData: FormData) {
   const session = await auth();
-  if (!session?.user || !["ADMIN", "EDITOR"].includes((session.user as { role?: string }).role ?? "")) {
+  if (!session?.user || !["ADMIN", "EDITOR"].includes(session.user.role)) {
     return { error: "Unauthorized" };
   }
 
@@ -97,7 +97,7 @@ export async function updateCandidate(id: string, formData: FormData) {
 
 export async function deleteCandidate(id: string) {
   const session = await auth();
-  if (!session?.user || (session.user as { role?: string }).role !== "ADMIN") {
+  if (!session?.user || session.user.role !== "ADMIN") {
     return { error: "Unauthorized" };
   }
 

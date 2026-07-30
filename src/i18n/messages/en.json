@@ -105,6 +105,12 @@
     "governance": "Governance",
     "environment": "Environment"
   },
+  "parties": {
+    "title": "Political Parties",
+    "noParties": "No parties registered yet",
+    "candidatesCount": "{count} candidates",
+    "founded": "Founded {year}"
+  },
   "about": {
     "title": "About",
     "methodology": "Methodology",
